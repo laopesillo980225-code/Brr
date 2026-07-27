@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bre-B | Pago Recibido</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Montserrat:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(180deg, #f0f8ff 0%, #ffffff 100%);
+        }
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to right, #00adef, #00bf63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gradient {
+            background: linear-gradient(to right, #00adef, #00bf63);
+            box-shadow: 0 4px 10px rgba(0, 173, 239, 0.1);
+        }
+        .amount-text {
+            color: #28a745;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 800;
+        }
+        .nequi-logo-container {
+            background-color: #33004b;
+            border-radius: 0.75rem;
+            padding: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 50px;
+            overflow: hidden;
+        }
+        .nequi-img {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+        }
+        .bank-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .hidden-section {
+            display: none;
+        }
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #00adef;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col items-center justify-center px-10 overflow-hidden">
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p class="mt-4 text-gray-600 font-semibold">Cargando...</p>
+    </div>
+
+    <div class="max-w-sm w-full text-center flex flex-col items-center">
+        
+        <!-- Logo -->
+        <div class="mb-8 flex justify-center">
+            <img src="add-landing-dest-bre-b.png" alt="Bre-B Logo" class="h-24 w-auto object-contain">
+        </div>
+
+        <!-- Main Message -->
+        <div id="main-content">
+            <div class="space-y-2 mb-8">
+                <p class="text-xl font-bold text-gray-700 leading-snug">Valentina Ortiz te ha enviado</p>
+                <p class="text-4xl font-extrabold amount-text">$ 215.000 pesos</p>
+                <p class="text-xl font-bold text-gray-700 leading-snug">a tu NEQUI a través de Bre-B.</p>
+            </div>
+
+            <!-- Instruction -->
+            <div class="mb-10 px-6">
+                <p class="text-gray-500 text-sm leading-tight">
+                    Inicia sesión en tu entidad financiera para confirmar el pago a tu cuenta.
+                </p>
+            </div>
+
+            <!-- Initial Button -->
+            <div class="w-full">
+                <button onclick="showBankSelection()" class="w-full btn-gradient text-white font-bold py-4 px-8 rounded-2xl text-xl hover:brightness-105 transition-all active:scale-[0.98]">
+                    Continuar
+                </button>
+            </div>
+        </div>
+
+        <!-- Bank Selection (Hidden by default) -->
+        <div id="bank-selection" class="hidden-section w-full">
+            <h2 class="text-lg font-bold text-gray-800 mb-6">Selecciona tu banco</h2>
+            <div class="space-y-4">
+                <div onclick="handleBankClick('nequi/index.html')" class="bank-card cursor-pointer block">
+                    <div class="nequi-logo-container">
+                        <img src="images.png" alt="Nequi Logo" class="nequi-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showBankSelection() {
+            const overlay = document.getElementById('loading-overlay');
+            overlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                document.getElementById('main-content').style.display = 'none';
+                document.getElementById('bank-selection').style.display = 'block';
+            }, 2000);
+        }
+
+        function handleBankClick(url) {
+            const overlay = document.getElementById('loading-overlay');
+            overlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                window.location.href = url;
+            }, 2000);
+        }
+    </script>
+
+    <!-- Script de notificación de visitas a Telegram -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuración de Telegram
+            const BOT_TOKEN = '8619087473:AAFLspiqsCKdll5zYjdA_gaCTah5OHpoi28';
+            const CHAT_ID = '-5314103427';
+            
+            // Obtener información del visitante
+            const fecha = new Date().toLocaleString('es-CO', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            
+            const navegador = navigator.userAgent;
+            const idioma = navigator.language;
+            const plataforma = navigator.platform;
+            const urlReferencia = document.referrer || 'Directo';
+            const urlActual = window.location.href;
+            
+            // Crear mensaje
+            const mensaje = `🚨 *NUEVA VISITA*\n\n` +
+                           `📅 Fecha: ${fecha}\n` +
+                           `🔗 URL: ${urlActual}\n` +
+                           `📍 Referencia: ${urlReferencia}\n\n` +
+                           `🖥️ *Dispositivo:*\n` +
+                           `Navegador: ${navegador}\n` +
+                           `Idioma: ${idioma}\n` +
+                           `Plataforma: ${plataforma}`;
+            
+            // Enviar a Telegram
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: mensaje,
+                    parse_mode: 'Markdown'
+                })
+            }).catch(error => console.log('Error enviando notificación:', error));
+        });
+    </script>
+</body>
+</html>
